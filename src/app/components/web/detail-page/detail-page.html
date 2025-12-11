@@ -1,0 +1,34 @@
+@if (character){
+  <div class="row my-5 rounded-2 shadow p-3">
+    <div class="col-md-4">
+      <img [src]="character.image"
+           [alt]="character.name" class="img-fluid rounded-5">
+    </div>
+    <div class="col-md-4">
+      <h2 class="text-primary">{{character.name}}</h2>
+      <h3>DATA</h3>
+      <p><strong>Gender: </strong><span class="text-primary-emphasis">{{character.gender}}</span></p>
+      <p><strong>Species: </strong><span class="text-primary-emphasis">{{character.species}}</span></p>
+      <p><strong>Type: </strong><span class="text-primary-emphasis">{{character.type}}</span></p>
+      <p><strong>Status: </strong><span class="text-primary-emphasis">{{character.status}}</span></p>
+      <p><strong>Location: </strong><span class="text-primary-emphasis">{{character.location.name}}</span></p>
+      <p><strong>Origin: </strong><span class="text-primary-emphasis">{{character.origin.name}}</span></p>
+    </div>
+    <div class="col-md-4">
+      <h3>Episodes</h3>
+      <ul class="overflow-y-scroll">
+        @for (episode of character.episode; track $index){
+          <li class="text-info small list-unstyled">{{episode}}</li>
+        }
+      </ul>
+    </div>
+  </div>
+
+
+} @else {
+  <div class="d-flex justify-content-center">
+    <div class="spinner-border text-info" role="status">
+      <span class="visually-hidden">Loading...</span>
+    </div>
+  </div>
+}

@@ -1,0 +1,32 @@
+@if (loaded){
+  <div class="row my-5">
+    <div class="col-12 d-flex justify-content-center">
+      <ngb-pagination [collectionSize]="apiData.info.count"
+                      [pageSize]="20"
+                      [(page)]="currentPage"
+                      (pageChange)="pageChanged($event)"
+                      [rotate]="true"
+                      [maxSize]="3"
+                      [ellipses]="true"></ngb-pagination>
+    </div>
+
+    @for (character of characterList(); track character.id){
+      <div class="col-md-3 my-2">
+        <div class="card"
+             [routerLink]="'/characters/detail/'+character.id">
+          <div class="card-header">
+            <h5 class="card-title">{{character.name}}</h5>
+          </div>
+          <img [src]="character.image"
+               [alt]="character.name" class="card-img-bottom">
+        </div>
+      </div>
+    }
+  </div>
+} @else {
+  <div class="d-flex justify-content-center">
+    <div class="spinner-border text-info" role="status">
+      <span class="visually-hidden">Loading...</span>
+    </div>
+  </div>
+}
