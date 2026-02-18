@@ -1,59 +1,66 @@
-# 01EjemploBase
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 20.3.1.
 
-## Development server
+# Rick & Morty Explorer - Angular
 
-To start a local development server, run:
+Esta aplicación es un explorador interactivo de personajes basado en la famosa serie *Rick and Morty*. Utiliza la [API pública de Rick & Morty](https://rickandmortyapi.com/) para mostrar información detallada sobre los habitantes del multiverso.
 
+## 🌟 Características
+
+* **Listado de Personajes**: Visualización dinámica de personajes mediante tarjetas.
+* **Información Detallada**: Estado (vivo/muerto), especie, origen y última ubicación conocida.
+* **Paginación**: Navegación fluida entre las distintas páginas de la API.
+* **Filtros Interactivos**: Búsqueda por nombre o filtrado por estado y género.
+* **Diseño Responsivo**: Interfaz adaptada a dispositivos móviles y escritorio utilizando CSS moderno o frameworks como Bootstrap.
+
+## 🛠️ Stack Tecnológico
+
+* **Angular 17+**: Framework principal.
+* **RxJS**: Manejo de flujos de datos y operadores para las peticiones HTTP.
+* **HttpClientModule**: Para el consumo de la API REST.
+* **TypeScript**: Definición de interfaces para los modelos `Character`, `Location` y `Origin`.
+
+## 🚀 Instalación y Configuración
+
+1. **Clonar el repositorio**:
+```bash
+git clone https://github.com/FranciscoBelda/web-Angular-Rick-Morty.git
+cd web-Angular-Rick-Morty
+
+```
+
+
+2. **Instalar dependencias**:
+```bash
+npm install
+
+```
+
+
+3. **Ejecutar la aplicación**:
 ```bash
 ng serve
+
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
 
-## Code scaffolding
+Visita `http://localhost:4200/` en tu navegador.
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+## 📁 Estructura del Proyecto
 
-```bash
-ng generate component component-name
-```
+* **`src/app/services/rick-morty.service.ts`**: Servicio centralizado que gestiona las peticiones `GET` hacia la API.
+* **`src/app/components/character-list/`**: Componente principal que realiza el ciclo de vida de carga y renderizado.
+* **`src/app/components/character-card/`**: Componente reutilizable para mostrar la imagen y datos de cada personaje.
+* **`src/app/interfaces/`**: Contiene las interfaces que tipan la respuesta de la API para un desarrollo más seguro.
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+## 📖 Conceptos Practicados
 
-```bash
-ng generate --help
-```
+* **Inyección de Dependencias**: Uso de servicios para compartir datos.
+* **Directivas Estructurales**: Uso de `@for` (o `*ngFor`) para iterar sobre la lista de personajes y `@if` para estados de carga.
+* **Pipes**: Transformación de datos en la vista (ej. poner en mayúsculas la especie).
+* **Manejo de Errores**: Control de fallos en las peticiones HTTP para mejorar la experiencia de usuario.
 
-## Building
+---
 
-To build the project run:
+**Autor:** [Francisco Belda](https://github.com/FranciscoBelda)
 
-```bash
-ng build
-```
-
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Karma](https://karma-runner.github.io) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+**Fuente de datos:** [Rick and Morty API](https://rickandmortyapi.com/)
